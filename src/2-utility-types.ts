@@ -40,3 +40,10 @@ const latte: Product = {
 // 6. Kombinera dem
 // TODO: skriv type ProductUpdate = allt utom id, och allt valfritt.
 console.log(latte);
+
+// 7. Intersections: & sätter ihop typer. En union är det ena ELLER det andra, en intersection
+//    är det ena OCH det andra.
+export type WithTimestamps = { createdAt: Date; updatedAt: Date };
+// TODO: skriv type SavedProduct = Product & WithTimestamps och skapa en SavedProduct av latte.
+//       Vad händer om du glömmer createdAt?
+// TODO: jämför med interface SavedProduct extends Product, WithTimestamps {}. Vilken är lättast att läsa?
