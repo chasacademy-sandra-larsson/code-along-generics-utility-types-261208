@@ -19,13 +19,11 @@ Varje fil i `src` har numrerade steg och `TODO`. Gör dem i ordning, och **gissa
 
 `src/1-generics.ts`
 
-1. `any` mot en typparameter `<T>`.
-2. När man skriver `T` själv.
-3. Generics ni redan har använt: `Array<T>`, `Map<K, V>`, `Promise<T>`.
-4. En generisk typ, `Pair<A, B>`.
-5. `extends`: begränsa vad `T` får vara.
-6. En egen generisk funktion: `findById` för allt som har ett `id`.
-7. Varför inte bara `{ id: string }` som parametertyp?
+1. Problemet: `any` tappar typen.
+2. En typparameter `<T>`: typen följer med från in till ut.
+3. Generics ni redan har använt: `Array<T>` och `Promise<T>`.
+4. En egen generisk typ, `Result<T>`.
+5. `extends`: `findById` för allt som har ett `id`.
 
 ## Del 2: Utility types
 
