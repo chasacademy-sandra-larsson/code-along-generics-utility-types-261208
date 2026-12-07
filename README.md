@@ -29,7 +29,7 @@ Varje fil i `src` har numrerade steg och `TODO`. Gör dem i ordning, och **gissa
 
 `src/2-utility-types.ts`
 
-`Partial`, `Pick`, `Omit`, `Record` och `Readonly`, och hur de kombineras. Till sist intersections: `&` sätter ihop två typer till en.
+`Partial`, `Pick`, `Omit`, `Record` och `Readonly`.
 
 ## Del 3: En generisk fetch
 
@@ -45,17 +45,16 @@ Vi hämtar produkter från [DummyJSON](https://dummyjson.com/docs/products), ett
 
 ## Begrepp
 
-| Begrepp              | Betyder                                                                     |
-| -------------------- | --------------------------------------------------------------------------- |
-| Typparameter `<T>`   | En plats för en typ, som fylls i när funktionen används                     |
-| `T extends X`        | `T` får vara vilken typ som helst som minst har det som finns i `X`         |
-| `Partial<T>`         | Alla fält i `T` blir valfria                                                |
-| `Pick<T, K>`         | Bara fälten `K` ur `T`                                                      |
-| `Omit<T, K>`         | Alla fält i `T` utom `K`                                                    |
-| `Record<K, V>`       | Ett objekt med nycklarna `K`, där alla värden är `V`                        |
-| `Readonly<T>`        | Inga fält i `T` kan ändras                                                  |
-| `fetchJson<T>`       | En fetch som returnerar `Promise<T>`. TypeScript litar på att svaret är `T` |
-| Intersection `A & B` | Både A och B                                                                |
+| Begrepp            | Betyder                                                                     |
+| ------------------ | --------------------------------------------------------------------------- |
+| Typparameter `<T>` | En plats för en typ, som fylls i när funktionen används                     |
+| `T extends X`      | `T` får vara vilken typ som helst som minst har det som finns i `X`         |
+| `Partial<T>`       | Alla fält i `T` blir valfria                                                |
+| `Pick<T, K>`       | Bara fälten `K` ur `T`                                                      |
+| `Omit<T, K>`       | Alla fält i `T` utom `K`                                                    |
+| `Record<K, V>`     | Ett objekt med nycklarna `K`, där alla värden är `V`                        |
+| `Readonly<T>`      | Inga fält i `T` kan ändras                                                  |
+| `fetchJson<T>`     | En fetch som returnerar `Promise<T>`. TypeScript litar på att svaret är `T` |
 
 ## Uppsättning
 
