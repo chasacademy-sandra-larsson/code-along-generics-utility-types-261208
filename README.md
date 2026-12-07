@@ -1,6 +1,6 @@
-# Generics, utility types och moduler
+# Generics och utility types
 
-Code-along i fyra delar. Vi skriver funktioner och typer som fungerar för många typer utan att tappa typen på vägen, skapar nya typer ur gamla, låter ett fält avgöra vilken typ ett objekt har, och delar upp koden i moduler.
+Code-along i tre delar. Vi skriver funktioner och typer som fungerar för många typer utan att tappa typen på vägen, skapar nya typer ur gamla, och hämtar riktig data med en generisk fetch.
 
 ## Kom igång
 
@@ -31,36 +31,31 @@ Varje fil i `src` har numrerade steg och `TODO`. Gör dem i ordning, och **gissa
 
 `Partial`, `Pick`, `Omit`, `Record` och `Readonly`, och hur de kombineras. Till sist intersections: `&` sätter ihop två typer till en.
 
-## Del 3: Discriminated unions
+## Del 3: En generisk fetch
 
-`src/3-discriminated-unions.ts`
+`src/3-generisk-fetch.ts`
 
-1. `in`: finns egenskapen i objektet?
-2. Kaféets betalsätt, där fältet `kind` avgör vilken typ det är.
-3. En `switch` på `kind`.
-4. `assertNever`, som säger ifrån när ett nytt betalsätt läggs till men inte hanteras. Ni såg den i torsdagens workshop.
+Vi hämtar produkter från [DummyJSON](https://dummyjson.com/docs/products), ett öppet test-API.
 
-## Del 4: Moduler i TypeScript
-
-`src/4-moduler/`
-
-Dela upp en fil i `types.ts`, `products.ts`, `format.ts` och `main.ts`. `import type`, och vad som händer med typerna när koden byggs.
+1. `fetchJson<T>`: du säger vilken typ du väntar dig av svaret.
+2. `Pick`: en funktion som bara kräver de fält den använder.
+3. `Omit`: en ny produkt har inget `id`, så den skickas med `POST` utan.
+4. `Partial`: en ändring med `PATCH` innehåller bara några fält.
+5. Fundera: `<T>` är ett löfte, inte en kontroll. I morgon kontrollerar vi datan.
 
 ## Begrepp
 
-| Begrepp              | Betyder                                                                 |
-| -------------------- | ----------------------------------------------------------------------- |
-| Typparameter `<T>`   | En plats för en typ, som fylls i när funktionen används                 |
-| `T extends X`        | `T` får vara vilken typ som helst som minst har det som finns i `X`     |
-| `Partial<T>`         | Alla fält i `T` blir valfria                                            |
-| `Pick<T, K>`         | Bara fälten `K` ur `T`                                                  |
-| `Omit<T, K>`         | Alla fält i `T` utom `K`                                                |
-| `Record<K, V>`       | Ett objekt med nycklarna `K`, där alla värden är `V`                    |
-| `Readonly<T>`        | Inga fält i `T` kan ändras                                              |
-| Intersection `A & B` | Både A och B                                                            |
-| Discriminated union  | En union där alla delar har ett gemensamt fält med olika literal-värden |
-| `never`              | Typen för något som inte kan finnas                                     |
-| `import type`        | Importerar bara en typ. Raden försvinner när koden byggs                |
+| Begrepp              | Betyder                                                                     |
+| -------------------- | --------------------------------------------------------------------------- |
+| Typparameter `<T>`   | En plats för en typ, som fylls i när funktionen används                     |
+| `T extends X`        | `T` får vara vilken typ som helst som minst har det som finns i `X`         |
+| `Partial<T>`         | Alla fält i `T` blir valfria                                                |
+| `Pick<T, K>`         | Bara fälten `K` ur `T`                                                      |
+| `Omit<T, K>`         | Alla fält i `T` utom `K`                                                    |
+| `Record<K, V>`       | Ett objekt med nycklarna `K`, där alla värden är `V`                        |
+| `Readonly<T>`        | Inga fält i `T` kan ändras                                                  |
+| `fetchJson<T>`       | En fetch som returnerar `Promise<T>`. TypeScript litar på att svaret är `T` |
+| Intersection `A & B` | Både A och B                                                                |
 
 ## Uppsättning
 
