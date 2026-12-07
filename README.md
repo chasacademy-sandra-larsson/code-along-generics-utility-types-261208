@@ -29,7 +29,10 @@ Varje fil i `src` har numrerade steg och `TODO`. Gör dem i ordning, och **gissa
 
 `src/2-utility-types.ts`
 
-`Partial`, `Pick`, `Omit`, `Record` och `Readonly`.
+1. `Partial`: alla fält blir valfria, för en ändring.
+2. `Pick`: bara några fält, för ett kort.
+3. `Omit`: alla fält utom några, för en ny produkt utan `id`.
+4. `Readonly`: inget får ändras.
 
 ## Del 3: En generisk fetch
 
@@ -52,7 +55,6 @@ Vi hämtar produkter från [DummyJSON](https://dummyjson.com/docs/products), ett
 | `Partial<T>`       | Alla fält i `T` blir valfria                                                |
 | `Pick<T, K>`       | Bara fälten `K` ur `T`                                                      |
 | `Omit<T, K>`       | Alla fält i `T` utom `K`                                                    |
-| `Record<K, V>`     | Ett objekt med nycklarna `K`, där alla värden är `V`                        |
 | `Readonly<T>`      | Inga fält i `T` kan ändras                                                  |
 | `fetchJson<T>`     | En fetch som returnerar `Promise<T>`. TypeScript litar på att svaret är `T` |
 

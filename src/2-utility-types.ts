@@ -7,7 +7,6 @@ type Product = {
   id: string;
   name: string;
   price: number;
-  category: 'dryck' | 'bröd' | 'mat';
   description: string;
 };
 
@@ -15,25 +14,22 @@ const latte: Product = {
   id: 'latte',
   name: 'Latte',
   price: 49,
-  category: 'dryck',
   description: 'Espresso med varm mjölk',
 };
 
-// 1. Partial<T>
-// TODO: skriv updateProduct(product: Product, changes: Partial<Product>): Product.
-//       Ändra priset på latte. Varför passar Partial här?
+// 1. Partial<T>: alla fält blir valfria
+// TODO: skriv updateProduct(product: Product, changes: Partial<Product>): Product
+//       som returnerar { ...product, ...changes }. Ändra priset på latte till 52.
+// TODO: byt Partial<Product> mot Product. Vad säger TypeScript nu?
 
-// 2. Pick<T, K>
-// TODO: skriv type ProductCard = Pick<Product, 'name' | 'price'> och en funktion toCard.
+// 2. Pick<T, K>: bara några fält
+// TODO: skriv type ProductCard = Pick<Product, 'name' | 'price'>.
+//       Skapa ett kort med namn och pris från latte. Prova att lägga till description.
 
-// 3. Omit<T, K>
+// 3. Omit<T, K>: alla fält utom några
 // TODO: en ny produkt har inget id än. Skriv type NewProduct = Omit<Product, 'id'>
-//       och createProduct(input: NewProduct): Product som hittar på ett id.
+//       och skapa ett te. Prova att lägga till ett id.
 
-// 4. Record<K, V>
-// TODO: skriv const categoryLabels: Record<Product['category'], string> med en text per kategori.
-//       Ta bort en av nycklarna. Vad säger TypeScript?
-
-// 5. Readonly<T>
+// 4. Readonly<T>: inget får ändras
 // TODO: skriv const frozen: Readonly<Product> = latte och försök ändra priset.
 console.log(latte);
