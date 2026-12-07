@@ -32,4 +32,8 @@ const latte: Product = {
 
 // 4. Readonly<T>: inget får ändras
 // TODO: skriv const frozen: Readonly<Product> = latte och försök ändra priset.
+
+// 5. Record<K, V>: ett objekt där du bestämmer nycklarna
+// TODO: skriv type Size = 'small' | 'large' och const sizePrices: Record<Size, number>
+//       med ett pris per storlek. Ta bort large. Vad säger TypeScript?
 console.log(latte);
