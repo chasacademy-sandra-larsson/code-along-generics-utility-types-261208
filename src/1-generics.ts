@@ -18,7 +18,7 @@ export {};
 
 // 4. En egen generisk typ
 // TODO: skriv type Result<T> = { ok: boolean; data: T }.
-//       Skapa en Result<string[]> med kaféets meny och en Result<number> med en summa.
+//       Skapa en Result<string[]> med några drycker och en Result<number> med en summa.
 
 // 5. extends: T måste ha ett id
 const products = [
