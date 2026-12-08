@@ -4,7 +4,7 @@
 // i webbläsaren. API:t skickar över 20 fält. Vi skriver bara de fält vi använder.
 
 // export {} gör filen till en modul, så att namnen här inte krockar med de andra delarna.
-export {};
+export { };
 
 const API = 'https://dummyjson.com';
 
