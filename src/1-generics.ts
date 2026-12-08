@@ -7,7 +7,7 @@ export { };
 // TODO: skriv const firstAny = (items: any[]) => items[0].
 //       Hovra över firstAny([39, 45]). Vilken typ fick resultatet?
 //       (ESLint klagar på any. Det är poängen.)
-const firstAny = (items: any[]) => items[0]
+//const firstAny = (items: any[]) => items[0]
 
 // 2. En typparameter: typen följer med från in till ut
 // TODO: skriv om den som const first = <T>(items: T[]): T => items[0].
@@ -45,4 +45,11 @@ const users = [{ id: 'u1', name: 'Ada', email: 'ada@example.com' }];
 // TODO: skriv findById<T>(items: T[], id: string) med items.find. Vad säger TypeScript om item.id?
 // TODO: lägg till <T extends { id: string }>. Använd den på både products och users.
 //       Kan du nå price och email på resultatet?
+const findById = <T extends { id: string }>(items: T[], id: string): T | undefined =>
+  items.find((item) => item.id === id);
+
+const bulle = findById(products, "bulle");
+const user = findById(users, "u1");
+console.log("5. ", bulle, user);
+
 console.log(products, users);
